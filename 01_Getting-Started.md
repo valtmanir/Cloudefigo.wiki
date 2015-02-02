@@ -9,8 +9,9 @@ $ cd Cloudefigo
 ```
 
 ## Setting the IaaS Environment
-1. Create a new instance of the latest Ubuntu and assign an [Elastic IP](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/elastic-ip-addresses-eip.html) to it. Then, install Nessus on this instance.
-2. Get [Chef for AWS](https://www.getchef.com/solutions/aws/) and assign an Elastic IP to it as well.
+1. Make sure you are using 2 different security group: remediation and production. All servers are launched into Remediation SG and move only after they pass vulnerability scan sucessfuly. 
+2. Create a new instance of the latest Ubuntu and assign an [Elastic IP](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/elastic-ip-addresses-eip.html) to it. Then, install Nessus on this instance.
+2. Get [Chef server](https://www.getchef.com/) and assign an Elastic IP to it as well. Cloudefigo tested with [managed-chef](https://manage.chef.io/signup) but other versions of Chef can be implmeneted as well. 
 3. Create a new user and group for Cloudefigo management operations. Then, add the following policy to the group:
 ```
 {

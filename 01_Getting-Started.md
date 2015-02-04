@@ -23,7 +23,8 @@ $ cd Cloudefigo
       "Action": [
         "ec2:ModifyInstanceAttribute",
         "ec2:RunInstances",
-        "ec2:CreateTags"
+        "ec2:CreateTags",
+        "ec2:DescribeInstances"
       ],
       "Resource": [
         "*"
@@ -78,7 +79,18 @@ Note that resource names may be different between environments.<br>
 
 ## Setting Up the Management Environment
 1.  Install [Python 2.7](https://www.python.org/download/releases/2.7/).
-2.  [Amazon Web Services CLI](http://aws.amazon.com/cli/) needed to manage the credentials of the management user only. Install the AWS CLI and set the credentials using the following command:
+2. In order to install Pychef, the following dependencies should be installed. The first is [Python-pip](https://pypi.python.org/pypi/pip). Note that if running pip from Windows, the execution path should be the ```PYTHONPATH\Lib\site-packages``` and the pip command should be called as ```python pip```.
+3. When pip installed, it is easy to install Wheel by running the following command line:
+```
+pip install wheel
+```
+4. Then install PyChef using Wheel by running (this example runs on linux):
+```
+wget https://pypi.python.org/packages/2.7/P/PyChef/PyChef-0.2.3-py27-none-any.whl
+wheel install PyChef-0.2.3-py27-none-any.whl
+```
+5. Install Django web application framework by following the instructions in the following [link](https://www.djangoproject.com/download/). Note that if using pip, in some cases the MD5 checksum is incorrect, an therefore, need to add the parameter ```--trusted-host pypi.python.org```.
+5.  [Amazon Web Services CLI](http://aws.amazon.com/cli/) needed to manage the credentials of the management user only. Install the AWS CLI and set the credentials using the following command:
 ```
 $ aws configure
 AWS Access Key ID [None]: (your access key id)
@@ -86,15 +98,4 @@ AWS Secret Access Key [None]: (your secret access key)
 Default region name [None]: 
 Default output format [None]:
 ```
-3. In order to install Pychef, the following dependencies should be installed. The first is [Python-pip](https://pypi.python.org/pypi/pip). 
-4. When pip installed, it is easy to install Wheel by running the following command line:
-```
-pip install wheel
-```
-5. Then install PyChef using Wheel by running (this example runs on linux):
-```
-wget https://pypi.python.org/packages/2.7/P/PyChef/PyChef-0.2.3-py27-none-any.whl
-wheel install PyChef-0.2.3-py27-none-any.whl
-```
-
 When all set up, the configuration must be edited before any magic can happen.

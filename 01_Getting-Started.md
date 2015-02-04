@@ -98,4 +98,9 @@ AWS Secret Access Key [None]: (your secret access key)
 Default region name [None]: 
 Default output format [None]:
 ```
+6. Install AWS SDK (Boto) using Wheel by running (this example runs on linux):
+```
+wget https://pypi.python.org/packages/3.4/b/boto/boto-2.36.0-py2.py3-none-any.whl#md5=3777433a2f800450a63d44c4b91d5caf
+wheel install boto-2.36.0-py2.py3-none-any.whl
+```
 When all set up, the configuration must be edited before any magic can happen.

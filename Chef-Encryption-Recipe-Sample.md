@@ -1,11 +1,4 @@
-#
 # Cookbook Name:: encryption
-# Recipe:: default
-#
-# Copyright 2014, YOUR_COMPANY_NAME
-#
-# All rights reserved - Do Not Redistribute
-#
 
 apt_package "cryptsetup" do
   action :install
